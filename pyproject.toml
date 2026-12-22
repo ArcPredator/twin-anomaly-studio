@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "twin-anomaly-studio"
+version = "0.1.0"
+description = "Physics-based Digital Twin Light & Synthetic Anomaly Generator with MCP Server for Predictive Maintenance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Oliver Schmitt" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "pydantic>=2.8",
+    "typer>=0.12",
+    "rich>=13.7",
+    "pyarrow>=17.0",
+    "pint>=0.24",
+    "mcp>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+twin = "twin_anomaly_studio.cli:app"
+twin-mcp = "twin_anomaly_studio.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twin_anomaly_studio"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
